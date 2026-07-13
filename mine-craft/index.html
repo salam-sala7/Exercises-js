@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <title>Minecraft 2D Ultimate</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="day-mode summer-mode">
+    <!-- خلفية السماء -->
+    <div id="sky-background">
+      <div id="sun"></div>
+      <div id="moon"></div>
+      <div id="stars"></div>
+
+      <div class="cloud cloud-1">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="cloud cloud-2">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="cloud cloud-3">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <!-- المطر والثلج -->
+    <div id="weather-effects"></div>
+
+    <!-- البرق -->
+    <div id="lightning"></div>
+
+    <main class="app">
+      <header class="game-header">
+        <div class="logo-area">
+          <div class="logo-icon">⛏</div>
+
+          <div>
+            <h1>MINECRAFT 2D</h1>
+            <p>ULTIMATE COLLEGE EDITION</p>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <span class="stat-icon">⭐</span>
+
+            <div>
+              <small>SCORE</small>
+              <strong id="score">0</strong>
+            </div>
+          </div>
+
+          <div class="stat-box">
+            <span class="stat-icon">🏆</span>
+
+            <div>
+              <small>LEVEL</small>
+              <strong id="level">1</strong>
+            </div>
+          </div>
+
+          <div class="stat-box">
+            <span class="stat-icon" id="weather-icon">☀️</span>
+
+            <div>
+              <small>WEATHER</small>
+              <strong id="weather-name">Summer</strong>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="top-controls">
+        <div class="control-group">
+          <span class="control-title">TIME</span>
+
+          <button class="control-button active" data-time="day">
+            ☀️ Day
+          </button>
+
+          <button class="control-button" data-time="night">
+            🌙 Night
+          </button>
+        </div>
+
+        <div class="control-group">
+          <span class="control-title">WEATHER</span>
+
+          <button class="weather-button active" data-weather="summer">
+            ☀️ Summer
+          </button>
+
+          <button class="weather-button" data-weather="rain">
+            🌧️ Rain
+          </button>
+
+          <button class="weather-button" data-weather="snow">
+            ❄️ Snow
+          </button>
+
+          <button class="weather-button" data-weather="storm">
+            ⛈️ Storm
+          </button>
+        </div>
+
+        <div class="control-group action-controls">
+          <button id="sound-button" class="special-button">
+            🔊 Sound On
+          </button>
+
+          <button id="new-world-button" class="special-button danger">
+            🌍 New World
+          </button>
+        </div>
+      </section>
+
+      <section class="game-layout">
+        <!-- الأدوات -->
+        <aside class="panel tools-panel">
+          <div class="panel-title">
+            <span>🧰</span>
+            <h2>TOOLS</h2>
+          </div>
+
+          <button class="tool-button" data-tool="pickaxe">
+            <span class="tool-image">⛏️</span>
+
+            <span class="tool-information">
+              <strong>Pickaxe</strong>
+              <small>Breaks stone</small>
+            </span>
+
+            <span class="tool-key">1</span>
+          </button>
+
+          <button class="tool-button" data-tool="axe">
+            <span class="tool-image">🪓</span>
+
+            <span class="tool-information">
+              <strong>Axe</strong>
+              <small>Breaks wood</small>
+            </span>
+
+            <span class="tool-key">2</span>
+          </button>
+
+          <button class="tool-button" data-tool="shovel">
+            <span class="tool-image">🧹</span>
+
+            <span class="tool-information">
+              <strong>Shovel</strong>
+              <small>Breaks dirt</small>
+            </span>
+
+            <span class="tool-key">3</span>
+          </button>
+
+          <div class="selected-display">
+            <span>SELECTED</span>
+
+            <strong id="selected-display">
+              Nothing selected
+            </strong>
+          </div>
+
+          <div class="mission-box">
+            <h3>🎯 Mission</h3>
+
+            <p>
+              Collect 15 blocks to reach the next level!
+            </p>
+
+            <div class="progress-bar">
+              <div id="progress-fill"></div>
+            </div>
+
+            <small id="progress-text">0 / 15 blocks</small>
+          </div>
+        </aside>
+
+        <!-- العالم -->
+        <section class="world-section">
+          <div class="world-top-bar">
+            <div>
+              <span class="status-dot"></span>
+              World is running
+            </div>
+
+            <div id="coordinates">X: 0 | Y: 0</div>
+          </div>
+
+          <div id="world-wrapper">
+            <div id="world"></div>
+
+            <div id="world-overlay"></div>
+          </div>
+
+          <div id="message">
+            <span id="message-icon">💡</span>
+            <span id="message-text">
+              Choose a tool and start collecting blocks!
+            </span>
+          </div>
+        </section>
+
+        <!-- التعليمات -->
+        <aside class="panel guide-panel">
+          <div class="panel-title">
+            <span>📜</span>
+            <h2>GUIDE</h2>
+          </div>
+
+          <div class="guide-item">
+            <span>1</span>
+
+            <p>
+              Select the correct tool.
+            </p>
+          </div>
+
+          <div class="guide-item">
+            <span>2</span>
+
+            <p>
+              Click a block to collect it.
+            </p>
+          </div>
+
+          <div class="guide-item">
+            <span>3</span>
+
+            <p>
+              Select a block from inventory.
+            </p>
+          </div>
+
+          <div class="guide-item">
+            <span>4</span>
+
+            <p>
+              Click an empty sky space to place it.
+            </p>
+          </div>
+
+          <div class="achievement">
+            <div class="achievement-icon">🏅</div>
+
+            <div>
+              <strong>Block Master</strong>
+              <small id="achievement-text">
+                Collect your first block
+              </small>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- المخزن -->
+      <section class="inventory-section">
+        <div class="inventory-header">
+          <div>
+            <span>🎒</span>
+            <h2>INVENTORY</h2>
+          </div>
+
+          <small>
+            Click a block, then place it in an empty space
+          </small>
+        </div>
+
+        <div class="inventory-grid">
+          <button class="inventory-item" data-block="stone">
+            <span class="inventory-block stone-preview"></span>
+
+            <span class="inventory-information">
+              <strong>Stone</strong>
+              <small>Strong building block</small>
+            </span>
+
+            <span class="item-count" id="stone-count">0</span>
+          </button>
+
+          <button class="inventory-item" data-block="wood">
+            <span class="inventory-block wood-preview"></span>
+
+            <span class="inventory-information">
+              <strong>Wood</strong>
+              <small>Natural building block</small>
+            </span>
+
+            <span class="item-count" id="wood-count">0</span>
+          </button>
+
+          <button class="inventory-item" data-block="dirt">
+            <span class="inventory-block dirt-preview"></span>
+
+            <span class="inventory-information">
+              <strong>Dirt</strong>
+              <small>Easy digging block</small>
+            </span>
+
+            <span class="item-count" id="dirt-count">0</span>
+          </button>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          Built with HTML, CSS & JavaScript
+          <span>•</span>
+          Minecraft 2D Ultimate
+        </p>
+
+        <p class="keyboard-help">
+          Keyboard: 1 Pickaxe • 2 Axe • 3 Shovel • D Day • N Night
+        </p>
+      </footer>
+    </main>
+
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
